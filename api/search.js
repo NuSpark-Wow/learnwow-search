@@ -87,6 +87,18 @@ const EXPERIENCES = [
     about: "How things get made and planned, step by step: build it forward from raw materials to finished product (supply chains, manufacturing), or work backward from a finished goal to plan it. 8 or 12 steps with diagrams." },
   { id: "just-the-facts", name: "Just the Facts", path: "just-the-facts/",
     about: "A fun fact show: pick any topic and three radio-style hosts read 10 source-checked facts (weird, funny, mind-blowing, record-breaking, myth-busting and more), each with an explanation; jump in to ask or steer, dig deeper, print the fact sheet." },
+  { id: "job-coach", name: "The Job Coach", path: "the-job-coach/",
+    about: "Practice job interviews with AI coaches: answer real interview questions, get honest feedback on what you said and how to say it better, and build confidence before the real thing." },
+  { id: "dating-coach", name: "The Dating & Relationship Coach", path: "the-dating-relationship-coach/",
+    about: "For adults 18+: practice first dates and relationship conversations with AI coaches who give friendly, honest feedback on how you come across and what to try next." },
+  { id: "family-night", name: "Family Night", path: "family-night/",
+    about: "Things a parent and kid can do together online: 8 doors of games, challenges, stories and learning activities made for sharing the screen as a family." },
+  { id: "sports-for-one", name: "Sports for One", path: "sports-for-one/",
+    about: "Play and learn four solo sports: Tennis, Golf, Bowling and Pickleball. Fun games plus how to play, the rules, scoring and technique tips." },
+  { id: "whats-it-made-of", name: "What's It Made Of?", path: "whats-it-made-of/",
+    about: "Pick almost anything and see what it's made of: the materials and ingredients inside everyday things, where they come from and why they're used, with diagrams." },
+  { id: "transportation-hub", name: "The Transportation Hub", path: "the-transportation-hub/",
+    about: "Take the controls of six vehicles: airplane, boat, train, stock car, jet and cruise ship. Learn how each really works through Start, Journey and Finish (takeoff and landing, docking, signals, racing), with gauges, checklists, surprise problems and a checkride certificate." },
 ];
 const EXP_BY_ID = Object.fromEntries(EXPERIENCES.map((e) => [e.id, e]));
 
