@@ -98,7 +98,17 @@ const EXPERIENCES = [
   { id: "whats-it-made-of", name: "What's It Made Of?", path: "whats-it-made-of/",
     about: "Pick almost anything and see what it's made of: the materials and ingredients inside everyday things, where they come from and why they're used, with diagrams." },
   { id: "transportation-hub", name: "The Transportation Hub", path: "the-transportation-hub/",
-    about: "Take the controls of six vehicles: airplane, boat, train, stock car, jet and cruise ship. Learn how each really works through Start, Journey and Finish (takeoff and landing, docking, signals, racing), with gauges, checklists, surprise problems and a checkride certificate." },
+    about: "Take the controls of eight vehicles, including an airplane, boat, train, stock car, jet, cruise ship, helicopter and space shuttle. Learn how each really works through Start, Journey and Finish (takeoff and landing, docking, signals, racing), with gauges, checklists, surprise problems and a checkride certificate." },
+  { id: "up-to-down", name: "Up to Down to Way Down", path: "explore-up-down-way-down/",
+    about: "Explore Space, Earth and Sea: travel from deep space down to Earth's core and the ocean trench and back up, looking out the window at explorable scenes with discoveries, zoom, surprising facts and diagrams." },
+  { id: "built-to-thrill", name: "Built to Thrill", path: "built-to-thrill/",
+    about: "The science and engineering of amusement park rides: take a tech tour of how roller coasters, drop towers, water slides, the funhouse and more really work, then run ride tests." },
+  { id: "whats-that-job", name: "What's That Job?", path: "whats-that-job/",
+    about: "Enter a job, a need, a thing, an industry or a kind of place and meet the related jobs: who builds it, plans it, sells it, markets it, fixes it, manages it and supports it, with a report on each role, its tools, how AI fits in and its future." },
+  { id: "science-math-life", name: "The Science and Math of Life", path: "the-science-math-of-life/",
+    about: "Pick an everyday activity, like baking a cake or changing a flat tire, and see the biology, chemistry, physics and everyday math happening in it, step by step, explained in plain English by four experts. For ages 10-17 and adults." },
+  { id: "show-me-the-history", name: "Show Me the History", path: "show-me-the-history/",
+    about: "Pick almost anything, like the microwave, the car, cable TV, the Super Bowl or a famous law, and see its history in four parts: Origins, Early History, Later History, and Today and Beyond. Focuses on impact and highlights, with a Dig Deeper option to explore one piece of the story." },
 ];
 const EXP_BY_ID = Object.fromEntries(EXPERIENCES.map((e) => [e.id, e]));
 
@@ -316,7 +326,7 @@ function buildResult(text, lib, original) {
 export default async function handler(req, res) {
   res.setHeader("Cache-Control", "no-store");
   if (req.method === "OPTIONS") return res.status(204).end();
-  if (req.method !== "POST") return res.status(405).json({ error: "Method not allowed", version: 6 });
+  if (req.method !== "POST") return res.status(405).json({ error: "Method not allowed", version: 7 });
   if (!originAllowed(req)) return res.status(403).json({ error: "Not allowed" });
   if (!process.env.ANTHROPIC_API_KEY) return res.status(500).json({ error: "The search isn't set up yet." });
 
