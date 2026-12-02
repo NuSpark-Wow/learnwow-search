@@ -109,6 +109,10 @@ const EXPERIENCES = [
     about: "Pick an everyday activity, like baking a cake or changing a flat tire, and see the biology, chemistry, physics and everyday math happening in it, step by step, explained in plain English by four experts. For ages 10-17 and adults." },
   { id: "show-me-the-history", name: "Show Me the History", path: "show-me-the-history/",
     about: "Pick almost anything, like the microwave, the car, cable TV, the Super Bowl or a famous law, and see its history in four parts: Origins, Early History, Later History, and Today and Beyond. Focuses on impact and highlights, with a Dig Deeper option to explore one piece of the story." },
+  { id: "time-machine", name: "The Time Machine", path: "the-time-machine/",
+    about: "Pick a day, a month, a season or long ago, plus any country or ancient civilization, and read a vintage newspaper from that time, one page at a time: front-page news, science and technology, pop culture, health, everyday living, work, family life, fashion, travel and the weekend, with archive photos, old-timer memories, prices, a Then vs. Now comparison and newsreader voices." },
+  { id: "brain-truth", name: "The Brain Truth", path: "the-brain-truth/",
+    about: "Explore the human brain, physical and mental: a big detailed brain diagram, why we forget, get brain freeze or freeze in shock, how the brain changes from baby to older age, plain-English definitions, the difference between psychology and psychiatry, and a bonus look at animal brains." },
 ];
 const EXP_BY_ID = Object.fromEntries(EXPERIENCES.map((e) => [e.id, e]));
 
