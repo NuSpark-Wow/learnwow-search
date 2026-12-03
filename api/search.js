@@ -89,8 +89,6 @@ const EXPERIENCES = [
     about: "A fun fact show: pick any topic and three radio-style hosts read 10 source-checked facts (weird, funny, mind-blowing, record-breaking, myth-busting and more), each with an explanation; jump in to ask or steer, dig deeper, print the fact sheet." },
   { id: "job-coach", name: "The Job Coach", path: "the-job-coach/",
     about: "Practice job interviews with AI coaches: answer real interview questions, get honest feedback on what you said and how to say it better, and build confidence before the real thing." },
-  { id: "dating-coach", name: "The Dating & Relationship Coach", path: "the-dating-relationship-coach/",
-    about: "For adults 18+: practice first dates and relationship conversations with AI coaches who give friendly, honest feedback on how you come across and what to try next." },
   { id: "family-night", name: "Family Night", path: "family-night/",
     about: "Things a parent and kid can do together online: 8 doors of games, challenges, stories and learning activities made for sharing the screen as a family." },
   { id: "sports-for-one", name: "Sports for One", path: "sports-for-one/",
@@ -113,6 +111,14 @@ const EXPERIENCES = [
     about: "Pick a day, a month, a season or long ago, plus any country or ancient civilization, and read a vintage newspaper from that time, one page at a time: front-page news, science and technology, pop culture, health, everyday living, work, family life, fashion, travel and the weekend, with archive photos, old-timer memories, prices, a Then vs. Now comparison and newsreader voices." },
   { id: "brain-truth", name: "The Brain Truth", path: "the-brain-truth/",
     about: "Explore the human brain, physical and mental: a big detailed brain diagram, why we forget, get brain freeze or freeze in shock, how the brain changes from baby to older age, plain-English definitions, the difference between psychology and psychiatry, and a bonus look at animal brains." },
+  { id: "world-of-numbers", name: "Our World of Numbers", path: "our-world-of-numbers/",
+    about: "The everyday numbers we use and take for granted without really knowing what they mean: gallons of gas, shoe sizes, light bulb watts, microwave power levels, knots, weather and temperature, money numbers like interest and the Dow, measurements from teaspoons to gallons, old record speeds like 33 1/3 and 45, and number sayings like 10-4 and cloud nine." },
+  { id: "trivia-room", name: "The Trivia Room", path: "the-trivia-room/",
+    about: "Clue-based trivia on any topic you pick, with fresh AI-written questions: play by yourself, against the AI, or against a friend, each player with their own topic." },
+  { id: "mini-book", name: "My Mini Book Builder", path: "my-mini-book-builder/",
+    about: "Create your own mini book and download it with your name on it: ages 10-15 build a story (setting, characters, plot twists you choose), and adults build a 12-page learning book on any topic, like the story of the sneaker, balancing history, science, technology and trends." },
+  { id: "cause-effect", name: "Cause & Effect Search: Why It Matters to You", path: "",
+    about: "Search any event, invention, law or trend and see its cause and effect: how it affected the world, the United States and you, with a Bottom Line and Just Think About... sections, plus an optional Make It About You step to personalize the answer." },
 ];
 const EXP_BY_ID = Object.fromEntries(EXPERIENCES.map((e) => [e.id, e]));
 
@@ -308,7 +314,7 @@ function buildResult(text, lib, original) {
     const x = EXP_BY_ID[t && t.id];
     if (!x || seen.has(x.id) || listings.length >= 4) return;
     seen.add(x.id);
-    listings.push({ title: x.name, url: SITE + x.path, crumb: "nusparklearnwow.com › " + x.path.replace(/\/$/, ""),
+    listings.push({ title: x.name, url: SITE + x.path, crumb: "nusparklearnwow.com › " + (x.path.replace(/\/$/, "") || "home"),
       line: clean(t.line) || x.about });
   });
 
