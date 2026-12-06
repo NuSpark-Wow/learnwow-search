@@ -119,6 +119,16 @@ const EXPERIENCES = [
     about: "Create your own mini book and download it with your name on it: ages 10-15 build a story (setting, characters, plot twists you choose), and adults build a 12-page learning book on any topic, like the story of the sneaker, balancing history, science, technology and trends." },
   { id: "cause-effect", name: "Cause & Effect Search: Why It Matters to You", path: "",
     about: "Search any event, invention, law or trend and see its cause and effect: how it affected the world, the United States and you, with a Bottom Line and Just Think About... sections, plus an optional Make It About You step to personalize the answer." },
+  { id: "you-make-the-call", name: "You Make the Call", path: "you-make-the-call/",
+    about: "Enter anything you're deciding, like dog vs. cat, renting vs. buying, or one product or service vs. another, and get unbiased pluses and minuses. Choose one thing, A vs. B, or a Yes or No decision, answer optional clarifying questions, then weigh each plus and minus yourself to make your own call." },
+  { id: "ranking-debate", name: "The Ranking Debate", path: "the-ranking-debate/",
+    about: "Pick any Top 10 or Top 25 list, like the greatest movies, inventions or athletes, and a tavern round-table panel with different opinions debates the rankings out loud. Challenge them, debate back or ask What About..., or just listen to another round and the final vote." },
+  { id: "amazing-walk", name: "An Amazing Walk", path: "an-amazing-walk/",
+    about: "Take a simulated walk through 12 places, like a forest, a beach, a city street, the Grand Canyon or the Amazon River, or create your own walk. Look left, right, ahead and behind, and click what you find, like animals, plants, rocks and weather, to learn what it is, where it lives and why it matters." },
+  { id: "pop-quiz", name: "Take a Pop Quiz", path: "take-a-pop-quiz/",
+    about: "Quiz yourself for Kids, Teens or Adults at easy, moderate or hard levels on 12 topics, like animals, science, math, space, the human body and US history, or Anything Goes. Mixed question types with hints, explanations from Mr. Paul after every answer, and a game mode where you try to beat Mr. Paul." },
+  { id: "input-output", name: "Input \u2192 Output", path: "",
+    about: "Describe or upload something and get it back ready to download, like extra homework practice with how-tos, a resume updated for a job description, an image with key facts, or new ways to cook chicken. Edit it on screen first, plus ideas and alternatives you may not have considered." },
 ];
 const EXP_BY_ID = Object.fromEntries(EXPERIENCES.map((e) => [e.id, e]));
 
@@ -336,7 +346,7 @@ function buildResult(text, lib, original) {
 export default async function handler(req, res) {
   res.setHeader("Cache-Control", "no-store");
   if (req.method === "OPTIONS") return res.status(204).end();
-  if (req.method !== "POST") return res.status(405).json({ error: "Method not allowed", version: 7 });
+  if (req.method !== "POST") return res.status(405).json({ error: "Method not allowed", version: 8 });
   if (!originAllowed(req)) return res.status(403).json({ error: "Not allowed" });
   if (!process.env.ANTHROPIC_API_KEY) return res.status(500).json({ error: "The search isn't set up yet." });
 
